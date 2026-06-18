@@ -57,7 +57,7 @@ export function useBrowserSensor(onIntentDetected: (intent: string) => void) {
       let currentScrollY = target.scrollTop;
       
       if (currentScrollY === undefined) {
-        if (target === document || target === document.documentElement) {
+        if (target === (document as unknown as HTMLElement) || target === document.documentElement) {
           currentScrollY = window.scrollY;
         } else {
           return;
