@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -38,7 +38,7 @@ const MOCK_CATALOG_LOOKUP: Record<string, { name: string; price: string; categor
     "prod_30": { "name": "Harmony Flow", "price": "$119.00", "category": "Lifestyle", "image": "https://images.pexels.com/photos/1307128/pexels-photo-1307128.jpeg?auto=compress&cs=tinysrgb&w=800" }
 };
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   
@@ -216,5 +216,13 @@ export default function CheckoutPage() {
       </div>
 
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div className="h-screen w-screen bg-[#141414] text-[#F7F7F7] flex items-center justify-center font-mono text-sm tracking-widest uppercase">Initializing Secure Gateway...</div>}>
+      <CheckoutContent />
+    </Suspense>
   );
 }
