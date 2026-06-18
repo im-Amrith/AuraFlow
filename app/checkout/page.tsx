@@ -58,7 +58,7 @@ export default function CheckoutPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('http://localhost:8000/api/checkout/complete', {
+      const response = await fetch('https://im-amrith-auraflow-backend.hf.space/api/checkout/complete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

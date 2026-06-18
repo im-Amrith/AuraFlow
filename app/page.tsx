@@ -19,7 +19,7 @@ export default function Home() {
     const token = params.get('resolved_token');
     if (token) {
       console.log(`[IDENTITY STAPLING] Found token in URL: ${token}`);
-      fetch('http://localhost:8000/api/identity/resolve', {
+      fetch('https://im-amrith-auraflow-backend.hf.space/api/identity/resolve', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, email: 'amrithesh23@gmail.com' })
@@ -38,7 +38,7 @@ export default function Home() {
 
   // 1. Establish the Real-Time WebSocket Pipeline
   useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8000/ws');
+    const ws = new WebSocket('wss://im-amrith-auraflow-backend.hf.space/ws');
 
     ws.onmessage = (event) => {
       try {
@@ -59,7 +59,7 @@ export default function Home() {
   const handleIntentChange = async (newIntent: string) => {
     setIsUpdating(true);
     try {
-      const response = await fetch('http://localhost:8000/api/update-intent', {
+      const response = await fetch('https://im-amrith-auraflow-backend.hf.space/api/update-intent', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -89,7 +89,7 @@ export default function Home() {
     setSelectedProduct(productId);
     setIsUpdating(true);
     try {
-      const response = await fetch('http://localhost:8000/api/update-intent', {
+      const response = await fetch('https://im-amrith-auraflow-backend.hf.space/api/update-intent', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

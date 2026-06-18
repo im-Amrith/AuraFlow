@@ -29,7 +29,7 @@ export default function MetricsUI() {
   }, [logs]);
 
   useEffect(() => {
-    const socket = new WebSocket('ws://localhost:8000/ws/telemetry');
+    const socket = new WebSocket('wss://im-amrith-auraflow-backend.hf.space/ws/telemetry');
     
     socket.onopen = () => {
       setWs(socket);

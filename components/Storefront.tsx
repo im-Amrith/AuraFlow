@@ -17,7 +17,7 @@ export default function Storefront({ sculptorData, intent, onProductClick, selec
 
   const handleCheckout = async () => {
     try {
-      await fetch('http://localhost:8000/api/attribution/conversion', {
+      await fetch('https://im-amrith-auraflow-backend.hf.space/api/attribution/conversion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
